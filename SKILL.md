@@ -45,7 +45,7 @@ Choose between two built-in flagship modes (via [`scripts/figure_primitives.py`]
   - Warm archival ivory paper (`#FFFEFA`), subtle double-pass organic pen strokes, sketched open-V arrowheads, low-opacity 45° diagonal hachure (`alpha=0.06`) on innovation modules.
   - **Strictly ONE unified font family** (`Comic Neue` Regular + Bold + custom mathtext Latin/digits, `stixsans` fallback only for Greek/operators)—never mix 2–3 different handwritten fonts.
 
-**Color Discipline (Hard Rule):** Pick **1 of the 4 muted print palettes** in [design-system.md](./references/design-system.md) (default `prussian_terra`: Prussian Steel Blue `#26547C` + Warm Terracotta `#BF531E` + Matte Stone Grays `#F3F2ED`). **Never** use default bright Tailwind/PowerPoint primary blue/orange/green/red or >2 primary accent colors.
+**Color Discipline (Hard Rule):** Pick **1 of the 12 curated scientific & editorial palettes** in [design-system.md](./references/design-system.md) (default `prussian_terra`; includes `anthropic_warm`, `nature_npg`, `okabe_ito`, `paul_tol_muted`, `morandi_sage`, `deepmind_cobalt`, `nord_frost`, `indigo_ochre`, `teal_violet`, `slate_crimson`, `monochrome_accent`). **Never** use default bright Tailwind/PowerPoint primary blue/orange/green/red or >2 primary structural accents.
 
 ### Stage 3: Anti-AI Spatial Blueprint & Flow-Aligned Geometry
 Enforce these hard layout rules so the figure never looks "AI-generated" or "SaaS-dashboard":
@@ -56,8 +56,8 @@ Enforce these hard layout rules so the figure never looks "AI-generated" or "Saa
    - Replace stacked rounded tag buttons with **unified segmented bars** (`fp.draw_segmented_token_bar(..., weights=...)`), clean inline notation, or one structured editorial table card.
    - Pair short equations horizontally with runtime/accuracy specs inside `fp.draw_equation_spec_card(...)` rather than stranding formulas in wide empty boxes.
    - Never leave tiny thin-gray micro-captions floating underneath bold titles.
-3. **Flow-Aligned & Semantically Distinct Primitives:**
-   - Every projector/bottleneck trapezoid MUST taper along its **actual arrow direction** (vertical converging trapezoid for downward flow; horizontal converging trapezoid for rightward flow).
+3. **Flow-Aligned, Well-Proportioned & Semantically Distinct Primitives:**
+   - Every projector/bottleneck trapezoid MUST taper along its **actual arrow direction** with a graceful **`taper_ratio = 0.34–0.42`** (~20–26° chamfer; **never** flat `>1.8:1` pancake trapezoids!). Use `fp.draw_trapezoid_block(...)` or the symmetric `fp.draw_lowrank_hourglass(...)` (`A → [r] → B`) instead of mismatched half-wrapped boxes.
    - **Never reuse identical recolored grids for distinct data structures**: draw dense feature matrices with `draw_matrix_heatmap` (+ optional `active_rows`), integer lookups with `draw_index_table`, signed coefficients with `draw_signed_bar_table`, symmetric Gram matrices with `draw_gram_matrix`, and SPD Cholesky factors with `draw_cholesky_triangle`.
 4. **Zero-Crossing Wire Routing:**
    - Use `fp.ortho_arrow(ax, pts)` for clean L/U buses along outer channels into dedicated open sides of trainable blocks—never cut across text or residual wires.

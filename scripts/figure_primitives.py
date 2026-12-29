@@ -31,109 +31,127 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _FONT_DIR = os.path.normpath(os.path.join(_SCRIPT_DIR, "..", "resources", "fonts"))
 
 # ==============================================================================
-# FOUR MUTED EDITORIAL PRINT PALETTES (Max 2 Accents + Warm Neutral Grays)
+# 12 CURATED SCIENTIFIC & EDITORIAL PRINT PALETTES
+# (Inspired by Nature NPG, Okabe-Ito, Paul Tol, Morandi, Anthropic, DeepMind, Nord)
 # ==============================================================================
+def _make_pal(paper, ink, slate, muted, hair, stone, zone,
+              a1, a1_dark, a1_soft, a1_mid, a1_tint,
+              a2, a2_dark, a2_soft, a2_mid, a2_tint,
+              a3="#2A7B6F", a3_dark="#1C544C", a3_soft="#EAF6F3",
+              ok="#2A7B6F", ok_soft="#EAF6F3", bad="#B23A3A", bad_soft="#FBECEC"):
+    return {
+        "paper": paper, "white": "#FFFFFF", "ink": ink, "slate": slate,
+        "muted": muted, "hair": hair, "stone": stone, "zone": zone,
+        "a1": a1, "a1_dark": a1_dark, "a1_soft": a1_soft, "a1_mid": a1_mid, "a1_tint": a1_tint,
+        "a2": a2, "a2_dark": a2_dark, "a2_soft": a2_soft, "a2_mid": a2_mid, "a2_tint": a2_tint,
+        "a3": a3, "a3_dark": a3_dark, "a3_soft": a3_soft,
+        "ok": ok, "ok_soft": ok_soft, "bad": bad, "bad_soft": bad_soft,
+    }
+
+
 PALETTES = {
-    "prussian_terra": {
-        "paper": "#FFFEFA",
-        "white": "#FFFFFF",
-        "ink": "#222831",
-        "slate": "#3F4B5B",
-        "muted": "#657183",
-        "hair": "#BCC4D0",
-        "stone": "#F3F2ED",
-        "zone": "#F9F8F4",
-        # Primary flow / positive / foreground identity
-        "a1": "#26547C",
-        "a1_dark": "#1A3D5C",
-        "a1_soft": "#EBF3FA",
-        "a1_mid": "#8EB2D1",
-        "a1_tint": "#D6E6F4",
-        # Innovation / trainable / negative / contrast accent
-        "a2": "#BF531E",
-        "a2_dark": "#8C3810",
-        "a2_soft": "#FDF4EB",
-        "a2_mid": "#E3AA7E",
-        "a2_tint": "#F7DFC7",
-        # Verification micro-accents
-        "ok": "#2A7B6F",
-        "ok_soft": "#EAF6F3",
-        "bad": "#B23A3A",
-        "bad_soft": "#FBECEC",
-    },
-    "indigo_ochre": {
-        "paper": "#FFFEFB",
-        "white": "#FFFFFF",
-        "ink": "#1E2430",
-        "slate": "#3D4659",
-        "muted": "#677285",
-        "hair": "#C5CCD8",
-        "stone": "#F3F4F6",
-        "zone": "#F8F9FB",
-        "a1": "#374785",
-        "a1_dark": "#24305E",
-        "a1_soft": "#EEF0F8",
-        "a1_mid": "#98A4CF",
-        "a1_tint": "#DCE1F2",
-        "a2": "#C27803",
-        "a2_dark": "#8A5400",
-        "a2_soft": "#FEF8EC",
-        "a2_mid": "#E6BD73",
-        "a2_tint": "#FBE8C2",
-        "ok": "#2A7B6F",
-        "ok_soft": "#EAF6F3",
-        "bad": "#B23A3A",
-        "bad_soft": "#FBECEC",
-    },
-    "teal_violet": {
-        "paper": "#FFFEFB",
-        "white": "#FFFFFF",
-        "ink": "#1E2430",
-        "slate": "#3E4C59",
-        "muted": "#667482",
-        "hair": "#C4CED6",
-        "stone": "#F4F5F7",
-        "zone": "#F8FAFB",
-        "a1": "#1F6F68",
-        "a1_dark": "#144F4A",
-        "a1_soft": "#EAF6F4",
-        "a1_mid": "#84BFB9",
-        "a1_tint": "#D2EBE8",
-        "a2": "#6B4C8C",
-        "a2_dark": "#4B3266",
-        "a2_soft": "#F4EFF9",
-        "a2_mid": "#B49BCE",
-        "a2_tint": "#E4D9F0",
-        "ok": "#2A7B6F",
-        "ok_soft": "#EAF6F3",
-        "bad": "#B23A3A",
-        "bad_soft": "#FBECEC",
-    },
-    "slate_crimson": {
-        "paper": "#FFFEFB",
-        "white": "#FFFFFF",
-        "ink": "#1D232A",
-        "slate": "#3E4852",
-        "muted": "#68737E",
-        "hair": "#C7CFD6",
-        "stone": "#F2F3F5",
-        "zone": "#F7F8FA",
-        "a1": "#335C67",
-        "a1_dark": "#224048",
-        "a1_soft": "#EDF4F6",
-        "a1_mid": "#8FB2BC",
-        "a1_tint": "#D6E6EA",
-        "a2": "#A63A3A",
-        "a2_dark": "#7A2626",
-        "a2_soft": "#FBEEEE",
-        "a2_mid": "#DC9696",
-        "a2_tint": "#F4D6D6",
-        "ok": "#2A7B6F",
-        "ok_soft": "#EAF6F3",
-        "bad": "#A63A3A",
-        "bad_soft": "#FBEEEE",
-    },
+    "prussian_terra": _make_pal(
+        "#FFFEFA", "#222831", "#3F4B5B", "#657183", "#BCC4D0", "#F3F2ED", "#F9F8F4",
+        "#26547C", "#1A3D5C", "#EBF3FA", "#8EB2D1", "#D6E6F4",
+        "#BF531E", "#8C3810", "#FDF4EB", "#E3AA7E", "#F7DFC7",
+        a3="#2A7B6F", a3_dark="#1C544C", a3_soft="#EAF6F3",
+    ),
+    "anthropic_warm": _make_pal(
+        "#FAF9F5", "#141413", "#3E3D3A", "#6D6B63", "#C5C2B8", "#ECEAE2", "#F5F3EC",
+        "#4F7FA8", "#2B5170", "#EBF2F8", "#9BB9D3", "#D8E6F2",
+        "#C96442", "#8E3F24", "#FDF1EB", "#E5A58E", "#F8DDD2",
+        a3="#697D4F", a3_dark="#465632", a3_soft="#EFF3EA",
+        ok="#557042", ok_soft="#EEF3E8", bad="#A63F37", bad_soft="#FBECEB",
+    ),
+    "nature_npg": _make_pal(
+        "#FFFEFC", "#1D2430", "#3E4A5C", "#667385", "#C2CAD4", "#F2F4F7", "#F8F9FB",
+        "#3C5488", "#25375E", "#ECEFF6", "#96A5C4", "#D9E0EE",
+        "#D64531", "#982B1C", "#FDEEEB", "#EBA095", "#F9D8D3",
+        a3="#00A087", a3_dark="#006656", a3_soft="#E6F5F2",
+        ok="#008972", ok_soft="#E6F5F2", bad="#C63B29", bad_soft="#FDEEEB",
+    ),
+    "okabe_ito": _make_pal(
+        "#FFFFFF", "#1D2228", "#3D4652", "#65707E", "#C1C8D1", "#F3F4F6", "#F8F9FA",
+        "#0072B2", "#004B75", "#E8F3FA", "#7EB3D4", "#CFE5F4",
+        "#D55E00", "#8F3E00", "#FDF0E6", "#E8AA7A", "#F9DCC6",
+        a3="#009E73", a3_dark="#00664A", a3_soft="#E6F5F0",
+        ok="#008561", ok_soft="#E6F5F0", bad="#B83B2A", bad_soft="#FBECEB",
+    ),
+    "paul_tol_muted": _make_pal(
+        "#FFFEFB", "#1F2233", "#40455E", "#6B708A", "#C4C7D4", "#F3F3F7", "#F8F8FB",
+        "#332288", "#20155A", "#EEEBF7", "#978EC5", "#DCD7EE",
+        "#B84B62", "#822F41", "#FAEEF1", "#DCA0AD", "#F3DAE0",
+        a3="#3B9686", a3_dark="#266358", a3_soft="#EBF5F3",
+        ok="#2E7D6F", ok_soft="#EBF5F3", bad="#A33B4D", bad_soft="#FAEEF1",
+    ),
+    "morandi_sage": _make_pal(
+        "#FCFBF8", "#2F302D", "#4E504B", "#767871", "#CBCAC3", "#EFECE6", "#F6F4EF",
+        "#5E7E93", "#3B5363", "#EEF2F5", "#A6BAC7", "#DCE5EB",
+        "#B37466", "#7D4A3F", "#F8F0EE", "#D7B4AC", "#EEDDD9",
+        a3="#648475", a3_dark="#41594D", a3_soft="#EEF3F0",
+        ok="#557566", ok_soft="#EEF3F0", bad="#A15349", bad_soft="#F8EEEC",
+    ),
+    "deepmind_cobalt": _make_pal(
+        "#FFFFFF", "#202124", "#3C4043", "#5F6368", "#C8CDD3", "#F1F3F4", "#F8F9FA",
+        "#2B6CB0", "#1A4573", "#EAF2FA", "#8FB4DA", "#D4E4F5",
+        "#D94E41", "#992E24", "#FCEEEB", "#EB9F98", "#F9DAD7",
+        a3="#1F8A70", a3_dark="#135948", a3_soft="#E8F5F1",
+        ok="#1C7C64", ok_soft="#E8F5F1", bad="#C53929", bad_soft="#FCEEEB",
+    ),
+    "nord_frost": _make_pal(
+        "#FCFDFF", "#2E3440", "#434C5E", "#6B768A", "#C5CCD9", "#ECEFF4", "#F4F6F9",
+        "#4C6E91", "#314961", "#EDF2F7", "#9BB2C9", "#D8E2EC",
+        "#B85D43", "#823D2A", "#FAF0ED", "#DBA99B", "#F2DDD7",
+        a3="#6E8F58", a3_dark="#486138", a3_soft="#EFF4EB",
+        ok="#5D7D49", ok_soft="#EFF4EB", bad="#A84A4F", bad_soft="#F9ECEE",
+    ),
+    "indigo_ochre": _make_pal(
+        "#FFFEFB", "#1E2430", "#3D4659", "#677285", "#C5CCD8", "#F3F4F6", "#F8F9FB",
+        "#374785", "#24305E", "#EEF0F8", "#98A4CF", "#DCE1F2",
+        "#C27803", "#8A5400", "#FEF8EC", "#E6BD73", "#FBE8C2",
+        a3="#2E7D78", a3_dark="#1D5450", a3_soft="#EAF5F4",
+    ),
+    "teal_violet": _make_pal(
+        "#FFFEFB", "#1E2430", "#3E4C59", "#667482", "#C4CED6", "#F4F5F7", "#F8FAFB",
+        "#1F6F68", "#144F4A", "#EAF6F4", "#84BFB9", "#D2EBE8",
+        "#6B4C8C", "#4B3266", "#F4EFF9", "#B49BCE", "#E4D9F0",
+        a3="#B86B35", a3_dark="#7F461F", a3_soft="#FAF1EA",
+    ),
+    "slate_crimson": _make_pal(
+        "#FFFEFB", "#1D232A", "#3E4852", "#68737E", "#C7CFD6", "#F2F3F5", "#F7F8FA",
+        "#335C67", "#224048", "#EDF4F6", "#8FB2BC", "#D6E6EA",
+        "#A63A3A", "#7A2626", "#FBEEEE", "#DC9696", "#F4D6D6",
+        a3="#5C7A52", a3_dark="#3D5236", a3_soft="#EFF4ED",
+        bad="#A63A3A", bad_soft="#FBEEEE",
+    ),
+    "monochrome_accent": _make_pal(
+        "#FFFFFF", "#1B1E23", "#3B4048", "#6C727D", "#C7CBD1", "#F2F3F5", "#F8F8F9",
+        "#2F3640", "#1A1E24", "#ECEEF1", "#939AA4", "#D9DDE3",
+        "#C84B31", "#8C301D", "#FBEFE9", "#E2A092", "#F7DCD6",
+        a3="#4B6B7C", a3_dark="#2F4652", a3_soft="#EDF2F5",
+        ok="#2E7B62", ok_soft="#EAF5F1", bad="#B83B2A", bad_soft="#FBECEB",
+    ),
 }
+
+PALETTE_META = {
+    "prussian_terra": ("Prussian & Terra", "Editorial Print", "ICML / Systems / VLM"),
+    "anthropic_warm": ("Anthropic Warm", "Claude Editorial", "LLM / Safety / Essays"),
+    "nature_npg": ("Nature NPG", "Nature / ggsci", "Science / Bio / High-Impact"),
+    "okabe_ito": ("Okabe-Ito", "Colorblind-Safe", "Universal / Best Practice"),
+    "paul_tol_muted": ("Paul Tol Muted", "SRON Tech Note", "Dense Multi-Module"),
+    "morandi_sage": ("Morandi Sage", "Giorgio Morandi", "Soft Conceptual / Teasers"),
+    "deepmind_cobalt": ("DeepMind Cobalt", "Google Research", "RL / Multimodal / Tech"),
+    "nord_frost": ("Nord Frost", "Arctic Minimal", "Clean Architecture"),
+    "indigo_ochre": ("Indigo & Ochre", "ACL / ICLR", "Reasoning / NLP"),
+    "teal_violet": ("Teal & Violet", "CVPR / Diffusion", "Generative / DPO"),
+    "slate_crimson": ("Slate & Crimson", "Diagnosis Print", "Ablations / Failure"),
+    "monochrome_accent": ("Swiss Mono + Signal", "Minimalist Print", "Camera-Ready / B&W Safe"),
+}
+
+
+def list_palettes():
+    """Return list of all built-in palette preset names."""
+    return list(PALETTES.keys())
 
 # Strict 3-tier typographic scale (plus compact matrix axis ticks) for 2-column ~18-19 in canvases
 TYPO = {
@@ -565,80 +583,217 @@ def draw_vit_glyph(ax, x, y, w, h):
             draw_box(ax, bx, by, bw, bh, fc="#E4E8F0", ec="#AEB8C7", lw=0.65, r=0.025, zorder=6)
 
 
-def draw_vertical_bottleneck(ax, x, y, w, h, n_in=8, n_out=4, accent=None, tint=None):
-    """Flow-aligned VERTICAL downward-converging MLP/Projector bottleneck."""
+def draw_trapezoid_block(ax, x, y, w, h, direction="right_narrow", taper_ratio=0.38,
+                         label=None, sublabel=None, fc=None, ec=None, lw=1.15,
+                         text_color=None, zorder=6):
+    """Graceful architectural trapezoid with balanced 20-26 deg taper (avoids flat pancakes).
+
+    direction: 'right_narrow' | 'left_narrow' | 'bottom_narrow' | 'top_narrow'
+    """
+    pal = _STATE["palette"]
+    fc = pal["a2_tint"] if fc is None else fc
+    ec = pal["a2"] if ec is None else ec
+    tc = text_color or pal["a2_dark"]
+    tr = max(0.22, min(0.70, float(taper_ratio)))
+
+    if direction == "right_narrow":
+        nh = h * tr
+        dy = (h - nh) / 2.0
+        pts = [(x, y + h), (x + w, y + dy + nh), (x + w, y + dy), (x, y)]
+    elif direction == "left_narrow":
+        nh = h * tr
+        dy = (h - nh) / 2.0
+        pts = [(x, y + dy + nh), (x + w, y + h), (x + w, y), (x, y + dy)]
+    elif direction == "bottom_narrow":
+        nw = w * tr
+        dx = (w - nw) / 2.0
+        pts = [(x, y + h), (x + w, y + h), (x + dx + nw, y), (x + dx, y)]
+    elif direction == "top_narrow":
+        nw = w * tr
+        dx = (w - nw) / 2.0
+        pts = [(x + dx, y + h), (x + dx + nw, y + h), (x + w, y), (x, y)]
+    else:
+        raise ValueError(f"Unsupported direction: {direction!r}")
+
+    ax.add_patch(Polygon(pts, closed=True, fc=fc,
+                         ec="none" if _STATE["mode"] == "sketch" else ec,
+                         lw=lw, joinstyle="round", zorder=zorder))
+    if _STATE["mode"] == "sketch":
+        for i in range(4):
+            p0, p1 = pts[i], pts[(i + 1) % 4]
+            sketch_line(ax, p0[0], p0[1], p1[0], p1[1], color=ec, lw=lw, amp=0.006, zorder=zorder + 0.5)
+    if label:
+        draw_text(ax, x + w / 2, y + h / 2, label, size=TYPO["body"], weight="bld", color=tc, zorder=zorder + 2)
+    if sublabel:
+        draw_text(ax, x + w / 2, y - 0.16, sublabel, size=TYPO["tick"], weight="bld", color=tc, zorder=zorder + 2)
+    return pts
+
+
+def draw_lowrank_hourglass(ax, x, y, w, h, label_l=r"$A$", label_r=r"$B$",
+                           mid_label=r"$r$", sub_l=None, sub_r=None,
+                           taper_ratio=0.38, accent=None, tint=None, end_color=None,
+                           show_guides=True):
+    """Symmetric, graceful low-rank / autoencoder hourglass (A -> r -> B) with zero flat pancakes."""
     pal = _STATE["palette"]
     ac = accent or pal["a2"]
     tn = tint or pal["a2_tint"]
+    ac_dark = pal["a2_dark"] if ac == pal["a2"] else pal["a1_dark"]
+    ec_end = end_color or pal["a1"]
+
+    # Reserve compact outer end strips (optional visual dimension markers) + central bottleneck bar
+    strip_w = 0.08
+    gap_e = 0.06
+    mid_w = 0.34
+    mid_gap = 0.10
+    trap_w = (w - 2 * strip_w - 2 * gap_e - mid_w - 2 * mid_gap) / 2.0
+    if trap_w <= 0.25:
+        raise ValueError(f"Width {w:.2f} too narrow for hourglass; recommend w >= 2.2 in.")
+
+    # Left input dimension bar
+    lx0 = x
+    ax.add_patch(FancyBboxPatch((lx0, y + 0.03), strip_w, h - 0.06,
+                                boxstyle="round,pad=0,rounding_size=0.025",
+                                fc=pal["hair"], ec=pal["slate"], lw=0.75, zorder=6))
+    # Left converging trapezoid A
+    ax0 = lx0 + strip_w + gap_e
+    draw_trapezoid_block(ax, ax0, y, trap_w, h, direction="right_narrow",
+                         taper_ratio=taper_ratio, label=label_l, sublabel=sub_l,
+                         fc=tn, ec=ac, lw=1.2, text_color=ac_dark, zorder=6.2)
+    if show_guides:
+        # Subtle internal projection lines evoking dense->low-rank mapping
+        nh = h * taper_ratio
+        dy = (h - nh) / 2.0
+        for f in (0.20, 0.50, 0.80):
+            ax.plot([ax0 + 0.04, ax0 + trap_w - 0.04],
+                    [y + f * h, y + dy + f * nh],
+                    color=ac, lw=0.55, alpha=0.28, zorder=6.4)
+
+    # Central rank-r bottleneck pill
+    mx0 = ax0 + trap_w + mid_gap
+    nh = h * taper_ratio
+    my0 = y + (h - nh) / 2.0
+    box(ax, mx0, my0, mid_w, nh, fc=ac, ec=ac_dark, lw=1.0, r=0.05, zorder=7)
+    draw_text(ax, mx0 + mid_w / 2, my0 + nh / 2, mid_label,
+              size=TYPO["tick"], weight="bld", color="white", zorder=8)
+    # Tiny connectors
+    ax.plot([ax0 + trap_w, mx0], [y + h / 2, y + h / 2], color=ac, lw=1.1, zorder=6.5)
+    ax.plot([mx0 + mid_w, mx0 + mid_w + mid_gap], [y + h / 2, y + h / 2], color=ac, lw=1.1, zorder=6.5)
+
+    # Right expanding trapezoid B (exact mirror!)
+    bx0 = mx0 + mid_w + mid_gap
+    draw_trapezoid_block(ax, bx0, y, trap_w, h, direction="left_narrow",
+                         taper_ratio=taper_ratio, label=label_r, sublabel=sub_r,
+                         fc=tn, ec=ac, lw=1.2, text_color=ac_dark, zorder=6.2)
+    if show_guides:
+        dy = (h - nh) / 2.0
+        for f in (0.20, 0.50, 0.80):
+            ax.plot([bx0 + 0.04, bx0 + trap_w - 0.04],
+                    [y + dy + f * nh, y + f * h],
+                    color=ac, lw=0.55, alpha=0.28, zorder=6.4)
+
+    # Right output dimension bar
+    rx0 = bx0 + trap_w + gap_e
+    ax.add_patch(FancyBboxPatch((rx0, y + 0.03), strip_w, h - 0.06,
+                                boxstyle="round,pad=0,rounding_size=0.025",
+                                fc=pal["a1_mid"], ec=ec_end, lw=0.75, zorder=6))
+
+
+def draw_vertical_bottleneck(ax, x, y, w, h, n_in=8, n_out=4, accent=None, tint=None,
+                             taper_ratio=0.38, direction="converge"):
+    """Flow-aligned VERTICAL MLP/Projector trapezoid (crisp default taper_ratio=0.38)."""
+    pal = _STATE["palette"]
+    ac = accent or pal["a2"]
+    tn = tint or pal["a2_tint"]
+    is_conv = (direction == "converge")
+    n_top, n_bot = (n_in, n_out) if is_conv else (n_out, n_in)
+    span_top = (w - 0.16) if is_conv else (w * taper_ratio)
+    span_bot = (w * taper_ratio) if is_conv else (w - 0.16)
+    x0_top = x + (w - span_top) / 2
+    x0_bot = x + (w - span_bot) / 2
+
     gap_t = 0.035
-    tw = (w - 0.16 - (n_in - 1) * gap_t) / n_in
-    top_y = y + h - 0.14
+    tw = (span_top - (n_top - 1) * gap_t) / n_top
+    top_y = y + h - 0.13
     top_c = []
-    for i in range(n_in):
-        tx = x + 0.08 + i * (tw + gap_t)
-        ax.add_patch(Rectangle((tx, top_y), tw, 0.11, fc="#D7DCE4", ec="#8F9BAD", lw=0.5, zorder=7))
+    for i in range(n_top):
+        tx = x0_top + i * (tw + gap_t)
+        ax.add_patch(Rectangle((tx, top_y), tw, 0.10,
+                               fc="#D7DCE4" if is_conv else ac,
+                               ec="#8F9BAD" if is_conv else "none",
+                               lw=0.45, alpha=0.90, zorder=7))
         top_c.append(tx + tw / 2)
 
-    gap_b = 0.055
-    bot_span = w * 0.56
-    bw = (bot_span - (n_out - 1) * gap_b) / n_out
-    bot_x0 = x + (w - bot_span) / 2
-    bot_y = y + 0.02
+    gap_b = 0.04
+    bw = (span_bot - (n_bot - 1) * gap_b) / n_bot
+    bot_y = y + 0.03
     bot_c = []
-    for i in range(n_out):
-        bx = bot_x0 + i * (bw + gap_b)
-        ax.add_patch(FancyBboxPatch((bx, bot_y), bw, 0.12, boxstyle="round,pad=0,rounding_size=0.02",
-                                    fc=ac, ec="none", alpha=0.84, zorder=7))
+    for i in range(n_bot):
+        bx = x0_bot + i * (bw + gap_b)
+        ax.add_patch(FancyBboxPatch((bx, bot_y), bw, 0.10, boxstyle="round,pad=0,rounding_size=0.02",
+                                    fc=ac if is_conv else "#D7DCE4",
+                                    ec="none" if is_conv else "#8F9BAD",
+                                    lw=0.45, alpha=0.88, zorder=7))
         bot_c.append(bx + bw / 2)
 
-    trap = [(x + 0.08, top_y - 0.03), (x + w - 0.08, top_y - 0.03),
-            (bot_x0 + bot_span, bot_y + 0.15), (bot_x0, bot_y + 0.15)]
-    ax.add_patch(Polygon(trap, closed=True, fc=tn, ec="none" if _STATE["mode"] == "sketch" else ac, lw=0.95, zorder=5.8))
+    trap = [(x0_top, top_y - 0.03), (x0_top + span_top, top_y - 0.03),
+            (x0_bot + span_bot, bot_y + 0.13), (x0_bot, bot_y + 0.13)]
+    ax.add_patch(Polygon(trap, closed=True, fc=tn, ec="none" if _STATE["mode"] == "sketch" else ac, lw=1.05, zorder=5.8))
     if _STATE["mode"] == "sketch":
         for i in range(4):
             p0, p1 = trap[i], trap[(i + 1) % 4]
             sketch_line(ax, p0[0], p0[1], p1[0], p1[1], color=ac, lw=1.05, amp=0.006, zorder=6.5)
     for i, tc in enumerate(top_c):
-        bc = bot_c[min(n_out - 1, int(i * n_out / n_in))]
-        ax.plot([tc, bc], [top_y - 0.03, bot_y + 0.15], color=ac, lw=0.6, alpha=0.45, zorder=6.2)
+        bc = bot_c[min(n_bot - 1, int(i * n_bot / n_top))]
+        ax.plot([tc, bc], [top_y - 0.03, bot_y + 0.13], color=ac, lw=0.55, alpha=0.35, zorder=6.2)
 
 
-def draw_horizontal_bottleneck(ax, x, y, w, h, n_in=6, n_out=3, accent=None, tint=None):
-    """Flow-aligned HORIZONTAL left-to-right converging bottleneck/encoder."""
+def draw_horizontal_bottleneck(ax, x, y, w, h, n_in=6, n_out=3, accent=None, tint=None,
+                               taper_ratio=0.38, direction="converge"):
+    """Flow-aligned HORIZONTAL left-to-right bottleneck/expander (crisp default taper_ratio=0.38)."""
     pal = _STATE["palette"]
     ac = accent or pal["a2"]
     tn = tint or pal["a2_tint"]
-    gap_l = 0.03
-    lh = (h - 0.12 - (n_in - 1) * gap_l) / n_in
+    is_conv = (direction == "converge")
+    n_l, n_r = (n_in, n_out) if is_conv else (n_out, n_in)
+    span_l = (h - 0.10) if is_conv else (h * taper_ratio)
+    span_r = (h * taper_ratio) if is_conv else (h - 0.10)
+    y0_l = y + (h - span_l) / 2
+    y0_r = y + (h - span_r) / 2
+
+    gap_l = 0.028
+    lh = (span_l - (n_l - 1) * gap_l) / n_l
     lx = x + 0.02
     left_c = []
-    for i in range(n_in):
-        ly = y + 0.06 + i * (lh + gap_l)
-        ax.add_patch(Rectangle((lx, ly), 0.10, lh, fc="#D7DCE4", ec="#8F9BAD", lw=0.45, zorder=7))
+    for i in range(n_l):
+        ly = y0_l + i * (lh + gap_l)
+        ax.add_patch(Rectangle((lx, ly), 0.09, lh,
+                               fc="#D7DCE4" if is_conv else ac,
+                               ec="#8F9BAD" if is_conv else "none",
+                               lw=0.45, alpha=0.90, zorder=7))
         left_c.append(ly + lh / 2)
 
-    gap_r = 0.05
-    r_span = h * 0.58
-    rh = (r_span - (n_out - 1) * gap_r) / n_out
-    ry0 = y + (h - r_span) / 2
-    rx = x + w - 0.12
+    gap_r = 0.035
+    rh = (span_r - (n_r - 1) * gap_r) / n_r
+    rx = x + w - 0.11
     right_c = []
-    for i in range(n_out):
-        ry = ry0 + i * (rh + gap_r)
-        ax.add_patch(FancyBboxPatch((rx, ry), 0.10, rh, boxstyle="round,pad=0,rounding_size=0.02",
-                                    fc=ac, ec="none", alpha=0.84, zorder=7))
+    for i in range(n_r):
+        ry = y0_r + i * (rh + gap_r)
+        ax.add_patch(FancyBboxPatch((rx, ry), 0.09, rh, boxstyle="round,pad=0,rounding_size=0.02",
+                                    fc=ac if is_conv else "#D7DCE4",
+                                    ec="none" if is_conv else "#8F9BAD",
+                                    lw=0.45, alpha=0.88, zorder=7))
         right_c.append(ry + rh / 2)
 
-    trap = [(lx + 0.13, y + h - 0.06), (rx - 0.03, ry0 + r_span),
-            (rx - 0.03, ry0), (lx + 0.13, y + 0.06)]
-    ax.add_patch(Polygon(trap, closed=True, fc=tn, ec="none" if _STATE["mode"] == "sketch" else ac, lw=0.95, zorder=5.8))
+    trap = [(lx + 0.13, y0_l + span_l), (rx - 0.03, y0_r + span_r),
+            (rx - 0.03, y0_r), (lx + 0.13, y0_l)]
+    ax.add_patch(Polygon(trap, closed=True, fc=tn, ec="none" if _STATE["mode"] == "sketch" else ac, lw=1.05, zorder=5.8))
     if _STATE["mode"] == "sketch":
         for i in range(4):
             p0, p1 = trap[i], trap[(i + 1) % 4]
             sketch_line(ax, p0[0], p0[1], p1[0], p1[1], color=ac, lw=1.05, amp=0.006, zorder=6.5)
     for i, lc in enumerate(left_c):
-        rc = right_c[min(n_out - 1, int(i * n_out / n_in))]
-        ax.plot([lx + 0.13, rx - 0.03], [lc, rc], color=ac, lw=0.6, alpha=0.45, zorder=6.2)
+        rc = right_c[min(n_r - 1, int(i * n_r / n_l))]
+        ax.plot([lx + 0.13, rx - 0.03], [lc, rc], color=ac, lw=0.55, alpha=0.35, zorder=6.2)
 
 
 def draw_bar_spectrum(ax, x, y, w, h, heights=None, accent=None, accent_mid=None):

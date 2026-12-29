@@ -12,7 +12,7 @@ Run `scripts/check_figure_health.py` first, then visually inspect **BOTH the ful
 ## Category B: Geometry & Zero-Crossing Audit
 - [ ] **4. Zero Text–Line / Text–Arrow Collisions:** No arrow shaft, arrowhead, dashed bus, or dotted separator line passes over or within 2 px of any letter (check `π(b)` arcs, `V_pos/V_neg` arrows, `Δcos` labels, and `∇Θ` feedback buses!).
 - [ ] **5. Zero Operator / Node Pinching:** Operators (`⊙`, `+`, `×`) between side-by-side boxes have at least `0.28+` open gap and never touch adjacent borders; `+` residual circles never overlap box corners.
-- [ ] **6. Flow-Aligned Module Shapes:** Every bottleneck/projector/encoder trapezoid tapers in the exact direction of dataflow (vertical taper for downward flow, horizontal taper for rightward flow).
+- [ ] **6. Flow-Aligned & Well-Proportioned Shapes:** Every bottleneck/projector trapezoid tapers in the exact direction of dataflow with crisp architectural slope (`taper_ratio=0.34–0.42`; never flat pancake trapezoids or mismatched half-wrappers; prefer `draw_lowrank_hourglass` for symmetric `A → r → B`).
 - [ ] **7. Clean Bus Routing:** Gradient/feedback loops enter trainable modules via open dedicated edges without crossing residual streams, LM-head bars, or input arrows.
 
 ## Category C: Aesthetic & Anti-AI Hygiene

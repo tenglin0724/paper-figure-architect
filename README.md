@@ -28,6 +28,12 @@
 
 ![DPO Sketch](assets/dpo_sketch_teal.png)
 
+### 4. 12 套精选科研/出版配色色卡（`assets/palette_gallery.png`）
+
+借鉴自 **Nature NPG、Okabe-Ito（色盲友好）、Paul Tol SRON、莫兰迪色系、Anthropic / Claude、Google DeepMind、Nord** 等经典学术与设计规范：
+
+![12 Palettes Gallery](assets/palette_gallery.png)
+
 ---
 
 ## 核心特性
@@ -36,8 +42,10 @@
 - **反“AI 味” / 反 SaaS 仪表盘设计准则**：
   - 开放式分栏画布（无伪网页顶部标题栏、无编号卡片、无胶囊标签堆砌）；
   - 严格三档字号规范 `fp.TYPO`（`12.2 / 10.8 / 9.2 pt`，矩阵边角小标注 `8.8 pt`）；
-  - 禁止未定义的内部希腊字母简写，短公式统一配 `draw_equation_spec_card` 双栏信息条避免左右空旷。
+  - 禁止未定义的内部希腊字母简写，短公式统一配 `draw_equation_spec_card` 双栏信息条避免左右空旷；
+  - 优雅对称的低秩沙漏与梯形比例（`taper_ratio = 0.34–0.42`，告别扁平大饼梯形）。
 - **丰富的语义化 ML 结构图元**（告别空框和重复色块）：
+  - `draw_lowrank_hourglass` / `draw_trapezoid_block`（对称优雅的低秩/自编码器沙漏与 20–26° 倒角梯形）
   - `draw_matrix_heatmap`（连续权重/特征热图 + 可选活跃行高亮）
   - `draw_index_table`（整数查表矩阵 + 列高亮）
   - `draw_signed_bar_table`（带零基线的正负权重条矩阵）
@@ -45,7 +53,7 @@
   - `draw_equation_spec_card`（通栏双栏公式 + 指标/复杂度卡）
   - `draw_segmented_token_bar`（支持按权重比例分段的连续序列条）
   - `draw_color_legend`、`draw_vit_glyph`、`draw_vertical_bottleneck`、`draw_horizontal_bottleneck`、`draw_bar_spectrum`、`draw_energy_gauge`
-- **4 套低饱和印刷级配色**（每套最多 2 个主题色 + 暖中性灰基底）。
+- **12 套精选科研/出版级配色**（支持 `fp.list_palettes()` 查看，含色盲友好 `okabe_ito` 与黑白打印友好 `monochrome_accent`）。
 - **跨平台自动健康检查**（`scripts/check_figure_health.py`）：
   - 捕获所有缺字告警（豆腐块 `□`）、字体回退、mathtext `ParseFatalException`；
   - 无需安装 poppler/`pdffonts`，内置**纯 Python PDF 字体扫描器**（Windows / macOS / Linux 均可检测 Type 3 字体与嵌入字体列表）；
@@ -104,14 +112,24 @@ python scripts/check_figure_health.py \
 
 ---
 
-## 内置 4 套低饱和印刷配色
+## 内置 12 套精选科研/出版配色
 
-| 配色名称 | 适用方向 | 主色 (`a1`) | 高亮创新色 (`a2`) | 中性基底 (`stone`) |
-|---|---|---|---|---|
-| `prussian_terra` *(默认)* | 系统、VLM、ICML/NeurIPS 通用 | 普鲁士蓝 `#26547C` | 暖陶土橙 `#BF531E` | `#F3F2ED` |
-| `indigo_ochre` | LLM、推理、NLP、ACL/ICLR | 深靛蓝 `#374785` | 赭石黄 `#C27803` | `#F3F4F6` |
-| `teal_violet` | Diffusion、DiT、CVPR | 深青绿 `#1F6F68` | 梅子紫 `#6B4C8C` | `#F4F5F7` |
-| `slate_crimson` | 安全对齐、诊断与消融 | 石板蓝 `#335C67` | 砖红 `#A63A3A` | `#F2F3F5` |
+| 配色名称 | 来源/灵感 | 适用方向 | 主色 (`a1`) | 创新高亮色 (`a2`) | 辅助色 (`a3`) | 中性基底 |
+|---|---|---|---|---|---|---|
+| `prussian_terra` *(默认)* | Editorial Print | 系统、VLM、ICML | `#26547C` | `#BF531E` | `#2A7B6F` | `#F3F2ED` |
+| `anthropic_warm` | Anthropic / Claude | LLM、安全、技术博客 | `#4F7FA8` | `#C96442` | `#697D4F` | `#ECEAE2` |
+| `nature_npg` | Nature / ggsci | 高影响力期刊、生物 | `#3C5488` | `#D64531` | `#00A087` | `#F2F4F7` |
+| `okabe_ito` | Okabe-Ito 色盲友好 | 通用顶会黄金标准 | `#0072B2` | `#D55E00` | `#009E73` | `#F3F4F6` |
+| `paul_tol_muted` | Paul Tol SRON | 多模块复杂系统图 | `#332288` | `#B84B62` | `#3B9686` | `#F3F3F7` |
+| `morandi_sage` | 莫兰迪高级灰 | 柔和概念图 / Teaser | `#5E7E93` | `#B37466` | `#648475` | `#EFECE6` |
+| `deepmind_cobalt` | Google Research | RL、多模态、架构 | `#2B6CB0` | `#D94E41` | `#1F8A70` | `#F1F3F4` |
+| `nord_frost` | Nord 极简冰蓝 | 清爽工程架构 | `#4C6E91` | `#B85D43` | `#6E8F58` | `#ECEFF4` |
+| `indigo_ochre` | ACL / ICLR | 推理、NLP | `#374785` | `#C27803` | `#2E7D78` | `#F3F4F6` |
+| `teal_violet` | CVPR / Diffusion | 生成模型、DPO | `#1F6F68` | `#6B4C8C` | `#B86B35` | `#F4F5F7` |
+| `slate_crimson` | Diagnosis Print | 消融实验、失效诊断 | `#335C67` | `#A63A3A` | `#5C7A52` | `#F2F3F5` |
+| `monochrome_accent` | 瑞士极简印刷 | 黑白打印安全 | `#2F3640` | `#C84B31` | `#4B6B7C` | `#F2F3F5` |
+
+可通过 `python examples/palette_gallery.py` 重新生成色卡总览图。
 
 ---
 

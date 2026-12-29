@@ -70,38 +70,23 @@ def render_lora(mode="editorial", palette="prussian_terra"):
     fp.draw_text(ax, 5.28, 3.68, "No gradient updates", size=T["body"], color=pal["muted"], ha="left")
 
     # Bottom path: Trainable Low-Rank Bypass (Highlight Innovation)
-    fp.highlight_box(ax, 2.24, 1.32, 4.96, 1.64, fc=pal["a2_soft"], ec=pal["a2"], lw=1.35, r=0.13, zorder=5)
-    fp.draw_text(ax, 2.50, 2.68, r"Trainable LoRA Adapter ($\Delta W$)", size=T["title"], weight="bld",
+    fp.highlight_box(ax, 2.24, 1.24, 4.96, 1.72, fc=pal["a2_soft"], ec=pal["a2"], lw=1.35, r=0.13, zorder=5)
+    fp.draw_text(ax, 2.50, 2.70, r"Trainable LoRA Adapter ($\Delta W$)", size=T["title"], weight="bld",
                  color=pal["a2_dark"], ha="left")
-    fp.draw_text(ax, 6.96, 2.68, r"$r \ll d$", size=T["body"], weight="bld", color=pal["a2_dark"], ha="right")
+    fp.draw_text(ax, 6.96, 2.70, r"$r \ll d$", size=T["body"], weight="bld", color=pal["a2_dark"], ha="right")
 
-    # Down-projection A (left->right converging bottleneck)
-    fp.draw_horizontal_bottleneck(ax, 2.54, 1.65, 1.62, 0.78, n_in=6, n_out=3,
-                                  accent=pal["a2"], tint=pal["a2_tint"])
-    fp.draw_text(ax, 3.35, 1.49, r"$A \in \mathbb{R}^{r \times d}$ (Gauss.)", size=T["tick"],
-                 weight="bld", color=pal["a2_dark"])
-
-    # Rank-r bottleneck marker arrow
-    fp.arrow(ax, 4.20, 2.04, 4.86, 2.04, color=pal["a2"], lw=1.25, head=4.2)
-    fp.box(ax, 4.30, 2.17, 0.46, 0.28, fc=pal["white"], ec=pal["a2_mid"], lw=0.85, r=0.05, zorder=8)
-    fp.draw_text(ax, 4.53, 2.31, r"$\mathbb{R}^r$", size=T["tick"], weight="bld", color=pal["a2_dark"])
-
-    # Up-projection B (mirror expanding trapezoid using mode-adaptive fp.box + polygon)
-    fp.box(ax, 4.90, 1.65, 1.62, 0.78, fc=pal["white"], ec=pal["a2_mid"], lw=0.9, r=0.06, zorder=6)
-    from matplotlib.patches import Polygon, Rectangle
-    trap_up = [(5.02, 2.21), (6.40, 2.36), (6.40, 1.72), (5.02, 1.87)]
-    ax.add_patch(Polygon(trap_up, closed=True, fc=pal["a2_tint"], ec=pal["a2"], lw=0.95, zorder=6.4))
-    for i in range(3):
-        ry = 1.91 + i * 0.11
-        ax.add_patch(Rectangle((4.94, ry), 0.06, 0.085, fc=pal["a2"], ec="none", zorder=6.8))
-    for i in range(6):
-        ry = 1.71 + i * 0.11
-        ax.add_patch(Rectangle((6.42, ry), 0.06, 0.085, fc=pal["a1_mid"], ec="none", zorder=6.8))
-    fp.draw_text(ax, 5.71, 1.49, r"$B \in \mathbb{R}^{d \times r}$ (init $0$)", size=T["tick"],
-                 weight="bld", color=pal["a2_dark"])
+    # Graceful symmetric hourglass: A (down-proj) -> rank-r bottleneck -> B (up-proj)
+    fp.draw_lowrank_hourglass(
+        ax, x=2.66, y=1.58, w=3.66, h=0.92,
+        label_l=r"$A$", label_r=r"$B$", mid_label=r"$r$",
+        sub_l=r"$A \in \mathbb{R}^{r \times d}$ (Gauss.)",
+        sub_r=r"$B \in \mathbb{R}^{d \times r}$ (init $0$)",
+        taper_ratio=0.35, accent=pal["a2"], tint=pal["a2_tint"], end_color=pal["a1"],
+        show_guides=True,
+    )
 
     # Scale factor alpha/r badge exiting B
-    fp.draw_text(ax, 6.84, 2.04, r"$\times \frac{\alpha}{r}$", size=T["body"], weight="bld", color=pal["a2_dark"])
+    fp.draw_text(ax, 6.72, 2.04, r"$\times \frac{\alpha}{r}$", size=T["body"], weight="bld", color=pal["a2_dark"])
 
     # Converging wires into (+) sum node -> output h
     fp.ortho_arrow(ax, [(7.22, 4.02), (7.86, 4.02), (7.86, 3.29)], color=pal["slate"], lw=1.35)
