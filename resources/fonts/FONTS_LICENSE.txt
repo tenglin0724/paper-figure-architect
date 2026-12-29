@@ -1,0 +1,14 @@
+Bundled Font Licenses
+=====================
+
+1. Roboto (Roboto-Regular.ttf, Roboto-Medium.ttf, Roboto-Bold.ttf)
+   - Designer: Christian Robertson / Google Fonts
+   - License: Apache License, Version 2.0
+   - Source: https://fonts.google.com/specimen/Roboto
+   - Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+2. Comic Neue (ComicNeue-Regular.ttf, ComicNeue-Bold.ttf)
+   - Designer: Craig Rozynski
+   - License: SIL Open Font License, Version 1.1
+   - Source: https://fonts.google.com/specimen/Comic+Neue
+   - Full license text: https://scripts.sil.org/OFL
